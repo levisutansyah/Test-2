@@ -3,233 +3,1886 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Untuk Vistacu ❤️</title>
+<title>Portfolio | Muhammad Levi Sutansyah</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 
 <style>
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial,sans-serif;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+    overflow-x:clip;
 }
 
 body{
-    min-height:100vh;
-    background:linear-gradient(135deg,#ff758c,#ff7eb3);
-    overflow-x:auto;
-}
-
-.container{
-    width:95%;
-    max-width:1200px;
-    margin:30px auto;
-    text-align:center;
+    background:#0f172a;
     color:white;
+    overflow-x:clip;
 }
 
-h1{
-    margin-bottom:15px;
-    font-size:3rem;
+body.is-loading{
+    overflow:hidden;
 }
 
-p{
-    font-size:1.2rem;
-    margin-bottom:25px;
+body.is-viewing-image{
+    overflow:hidden;
 }
 
-.menu-grid{
+@media(prefers-reduced-motion:reduce){
+    .hero-content h1 .name{
+        animation:none;
+    }
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    backdrop-filter:blur(10px);
+    background:rgba(15,23,42,.8);
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#38bdf8;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav ul a{
+    text-decoration:none;
+    color:white;
+    transition:.3s;
+}
+
+nav ul a:hover{
+    color:#38bdf8;
+}
+
+nav ul a:focus-visible,
+.btn:focus-visible,
+.contact a:focus-visible{
+    outline:2px solid #38bdf8;
+    outline-offset:4px;
+    border-radius:3px;
+}
+
+.language-switch{
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+
+.hamburger{
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    gap:6px;
+    width:42px;
+    height:42px;
+    padding:7px;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    cursor:pointer;
+    z-index:1001;
+}
+
+.hamburger span{
+    display:block;
+    width:28px;
+    height:3px;
+    border-radius:10px;
+    background:#38bdf8;
+    transition:transform .4s ease, opacity .4s ease;
+}
+
+.hamburger.active span:nth-child(1){
+    transform:translateY(9px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2){
+    opacity:0;
+}
+
+.hamburger.active span:nth-child(3){
+    transform:translateY(-9px) rotate(-45deg);
+}
+
+.hamburger:focus-visible{
+    outline:2px solid #38bdf8;
+    outline-offset:3px;
+}
+
+.lang-btn{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+    padding:8px 14px;
+    color:#fff;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s ease;
+    font-size:14px;
+    backdrop-filter:blur(10px);
+}
+
+.lang-btn:hover{
+    background:#38bdf8;
+    transform:translateY(-2px);
+}
+
+.lang-btn:focus-visible{
+    outline:2px solid #fff;
+    outline-offset:3px;
+}
+
+.lang-btn.active{
+    background:#38bdf8;
+    color:#fff;
+    box-shadow:0 0 15px rgba(56,189,248,.5);
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 8%;
+    gap:60px;
+}
+
+.hero-content{
+    flex:1;
+}
+
+.hero-content h1{
+    font-size:60px;
+    line-height:1.1;
+}
+
+.hero-content h1 .name{
+    display:inline-block;
+    color:#38bdf8;
+    animation:glitch 3s infinite, glow 2s infinite;
+}
+
+@keyframes glitch{
+    0%,100%{transform:translate(0)}
+    20%{transform:translate(-2px,2px)}
+    40%{transform:translate(2px,-2px)}
+    60%{transform:translate(-1px,1px)}
+    80%{transform:translate(1px,-1px)}
+}
+
+@keyframes glow{
+    0%,100%{text-shadow:0 0 5px rgba(56,189,248,.35)}
+    50%{text-shadow:0 0 22px rgba(56,189,248,.9)}
+}
+
+.hero-content p{
+    margin:20px 0;
+    color:#cbd5e1;
+    line-height:1.8;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 32px;
+    background:#38bdf8;
+    color:#000;
+    font-weight:600;
+    border-radius:50px;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 25px #38bdf8;
+}
+
+.hero-image{
+    flex:1;
     display:flex;
     justify-content:center;
-    align-items:flex-start;
-    gap:20px;
-    margin:30px 0;
-    flex-wrap:wrap;
+}
+
+.hero-image img{
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid #38bdf8;
+    box-shadow:0 0 50px rgba(56,189,248,.6);
+}
+
+.image-button{
+    padding:0;
+    border:0;
+    border-radius:50%;
+    background:none;
+    line-height:0;
+    cursor:zoom-in;
+}
+
+.image-button:focus-visible{
+    outline:3px solid #38bdf8;
+    outline-offset:6px;
+}
+
+/* SECTION */
+
+section{
+    padding:100px 8%;
+}
+
+section[id]{
+    scroll-margin-top:100px;
+}
+
+.section-title{
+    font-size:40px;
+    margin-bottom:50px;
+    text-align:center;
+    color:#38bdf8;
+}
+
+/* ABOUT */
+
+.about{
+    text-align:center;
+    max-width:900px;
+    margin:auto;
+}
+
+.about p{
+    line-height:2;
+    color:#cbd5e1;
+}
+
+/* PROJECT */
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:28px;
+    max-width:1280px;
+    margin:auto;
 }
 
 .card{
-    width:320px;
-    background:#4b1f1f;
-    border-radius:20px;
+    background:#1e293b;
+    border-radius:22px;
     overflow:hidden;
-    box-shadow:0 5px 15px rgba(0,0,0,0.25);
-    transition:0.3s;
+    opacity:0;
+    transform:translateY(50px);
+    transition:opacity .7s ease, transform .7s ease, box-shadow .35s ease;
+    border:0;
+    color:white;
+    font:inherit;
+    text-align:left;
+    cursor:pointer;
+    width:100%;
+    position:relative;
 }
 
-.card:hover{
-    transform:translateY(-5px);
+.card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.card:focus-visible{
+    outline:3px solid #38bdf8;
+    outline-offset:4px;
+}
+
+.card.show:hover{
+    transform:translateY(-10px);
+    box-shadow:0 22px 45px rgba(56,189,248,.22);
 }
 
 .card img{
     width:100%;
-    height:250px;
+    height:300px;
     object-fit:cover;
     display:block;
+    transition:transform .5s ease, filter .35s ease;
+}
+
+.card:hover img{
+    transform:scale(1.06);
+    filter:brightness(.78);
+}
+
+.card::after{
+    content:attr(data-action-label);
+    position:absolute;
+    left:50%;
+    top:150px;
+    transform:translate(-50%,20px);
+    padding:11px 20px;
+    border:1px solid rgba(255,255,255,.55);
+    border-radius:50px;
+    background:rgba(15,23,42,.82);
+    color:white;
+    font-size:14px;
+    font-weight:600;
+    opacity:0;
+    transition:.35s ease;
+    backdrop-filter:blur(8px);
+}
+
+.card:hover::after,
+.card:focus-visible::after{
+    opacity:1;
+    transform:translate(-50%,0);
 }
 
 .card-content{
-    padding:15px;
+    padding:28px;
 }
 
-.price{
-    color:#ff6b35;
-    font-size:32px;
-    font-weight:bold;
+.card-content h3{
+    margin-bottom:10px;
+    font-size:22px;
+}
+
+.card-content p{
+    color:#cbd5e1;
+    line-height:1.7;
+}
+
+/* SKILL */
+
+.skills{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.skill{
+    background:#1e293b;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.skill h3{
+    color:#38bdf8;
+}
+
+/* CERTIFICATIONS */
+
+.certifications{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+    gap:25px;
+    margin-top:50px;
+}
+
+.certificate-card{
+    display:block;
+    padding:30px;
+    border:1px solid rgba(56,189,248,.2);
+    border-radius:20px;
+    background:rgba(255,255,255,.05);
+    color:inherit;
+    text-align:center;
+    text-decoration:none;
+    transition:transform .4s ease,box-shadow .4s ease;
+    backdrop-filter:blur(20px);
+}
+
+.certificate-card:hover,
+.certificate-card:focus-visible{
+    transform:translateY(-10px);
+    box-shadow:0 0 30px rgba(56,189,248,.3);
+}
+
+.certificate-card:focus-visible{
+    outline:2px solid #38bdf8;
+    outline-offset:4px;
+}
+
+.cert-icon{
     margin-bottom:15px;
+    font-size:50px;
 }
 
-button{
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#ff6b35;
+.certificate-card h3{
+    margin-bottom:10px;
+    color:#38bdf8;
+}
+
+.certificate-card p{
+    margin-bottom:15px;
+    color:#cbd5e1;
+}
+
+.certificate-card span{
+    color:#94a3b8;
+    font-size:14px;
+}
+
+/* CONTACT */
+
+.contact{
+    text-align:center;
+}
+
+.contact p{
+    margin:10px 0;
+    color:#cbd5e1;
+}
+
+.contact a{
+    color:#38bdf8;
+    text-decoration:none;
+}
+
+.support-widget{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:1500;
+    font-family:inherit;
+}
+
+.support-toggle{
+    display:flex;
+    min-height:54px;
+    align-items:center;
+    gap:10px;
+    padding:0 20px;
+    border:1px solid rgba(125,211,252,.55);
+    border-radius:999px;
+    background:linear-gradient(135deg,#0ea5e9,#0369a1);
     color:white;
-    font-size:18px;
-    font-weight:bold;
+    font:inherit;
+    font-weight:600;
+    box-shadow:0 10px 30px rgba(2,132,199,.35);
+    cursor:pointer;
+    transition:transform .2s ease,box-shadow .2s ease;
+}
+
+.support-toggle:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 36px rgba(2,132,199,.45);
+}
+
+.support-toggle:focus-visible,
+.support-close:focus-visible,
+.support-send:focus-visible,
+.support-suggestion:focus-visible,
+.support-input:focus-visible{
+    outline:2px solid #7dd3fc;
+    outline-offset:3px;
+}
+
+.support-status{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#86efac;
+    box-shadow:0 0 10px rgba(134,239,172,.8);
+}
+
+.support-panel{
+    position:absolute;
+    right:0;
+    bottom:68px;
+    display:flex;
+    width:min(370px,calc(100vw - 32px));
+    height:min(680px,calc(100dvh - 110px));
+    min-height:min(440px,calc(100dvh - 110px));
+    flex-direction:column;
+    overflow:hidden;
+    border:1px solid rgba(56,189,248,.35);
+    border-radius:20px;
+    background:#0f172a;
+    box-shadow:0 24px 70px rgba(0,0,0,.5);
+}
+
+.support-panel[hidden]{
+    display:none;
+}
+
+.support-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:16px;
+    border-bottom:1px solid rgba(148,163,184,.18);
+    background:rgba(30,41,59,.95);
+}
+
+.support-avatar{
+    display:grid;
+    width:40px;
+    height:40px;
+    flex:0 0 40px;
+    place-items:center;
+    border-radius:50%;
+    background:rgba(56,189,248,.16);
+    font-size:20px;
+}
+
+.support-heading{
+    min-width:0;
+    flex:1;
+}
+
+.support-heading h2{
+    color:#f8fafc;
+    font-size:15px;
+}
+
+.support-heading p{
+    color:#86efac;
+    font-size:12px;
+}
+
+.support-close{
+    width:36px;
+    height:36px;
+    border:0;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    color:white;
+    font-size:22px;
     cursor:pointer;
 }
 
-button:hover{
-    background:#ff824f;
+.support-messages{
+    display:flex;
+    flex:1;
+    flex-direction:column;
+    gap:12px;
+    overflow-y:auto;
+    padding:16px;
 }
 
-.love-btn{
-    width:auto;
-    padding:15px 30px;
+.support-message{
+    max-width:90%;
+    padding:11px 13px;
+    border-radius:14px;
+    color:#e2e8f0;
+    font-size:14px;
+    line-height:1.55;
+    overflow-wrap:anywhere;
+    white-space:pre-line;
 }
 
-#pesan{
-    display:none;
-    margin-top:25px;
-    font-size:1.5rem;
-    font-weight:bold;
+.support-message.assistant{
+    align-self:flex-start;
+    border:1px solid rgba(148,163,184,.15);
+    border-bottom-left-radius:4px;
+    background:#1e293b;
 }
 
-.heart{
-    position:fixed;
+.support-message.user{
+    align-self:flex-end;
+    border-bottom-right-radius:4px;
+    background:#0369a1;
+    color:#fff;
+}
+
+.support-message a{
+    display:inline-flex;
+    margin-top:10px;
+    color:#7dd3fc;
+    font-weight:600;
+    text-decoration:underline;
+}
+
+.support-suggestions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:0 16px 12px;
+}
+
+.support-suggestion{
+    padding:7px 10px;
+    border:1px solid rgba(56,189,248,.4);
+    border-radius:999px;
+    background:transparent;
+    color:#bae6fd;
+    font:inherit;
+    font-size:12px;
+    cursor:pointer;
+}
+
+.support-suggestion:hover{
+    background:rgba(56,189,248,.14);
+}
+
+.support-form{
+    display:flex;
+    gap:8px;
+    padding:12px;
+    border-top:1px solid rgba(148,163,184,.18);
+    background:#111c30;
+}
+
+.support-input{
+    width:100%;
+    min-width:0;
+    padding:11px 12px;
+    border:1px solid #334155;
+    border-radius:12px;
+    background:#0f172a;
     color:white;
-    opacity:0.8;
-    pointer-events:none;
-    animation:fall linear infinite;
+    font:inherit;
+    font-size:14px;
 }
 
-@keyframes fall{
-    from{
-        transform:translateY(-100px);
+.support-input::placeholder{
+    color:#94a3b8;
+}
+
+.support-send{
+    flex:0 0 auto;
+    padding:0 15px;
+    border:0;
+    border-radius:12px;
+    background:#0284c7;
+    color:white;
+    font:inherit;
+    font-weight:600;
+    cursor:pointer;
+}
+
+@media(max-width:480px){
+    .support-widget{
+        right:16px;
+        bottom:16px;
     }
-    to{
-        transform:translateY(110vh);
+
+    .support-panel{
+        right:0;
+        width:min(370px,calc(100vw - 48px));
+        height:min(680px,calc(100dvh - 96px));
+    }
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:2000;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(2,6,23,.82);
+    backdrop-filter:blur(8px);
+}
+
+.modal.is-open{
+    display:flex;
+}
+
+.modal-content{
+    width:min(560px,100%);
+    position:relative;
+    padding:40px;
+    border:1px solid #334155;
+    border-radius:20px;
+    background:#1e293b;
+    box-shadow:0 20px 60px rgba(0,0,0,.45);
+}
+
+.modal-content h3{
+    margin-bottom:12px;
+    color:#38bdf8;
+}
+
+.modal-content p{
+    color:#cbd5e1;
+    line-height:1.8;
+}
+
+.modal-close{
+    position:absolute;
+    top:12px;
+    right:12px;
+    width:36px;
+    height:36px;
+    border:0;
+    border-radius:50%;
+    background:#334155;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.modal-close:focus-visible{
+    outline:2px solid #38bdf8;
+    outline-offset:3px;
+}
+
+.image-viewer{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:3000;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    background:rgba(2,6,23,.94);
+    backdrop-filter:blur(10px);
+}
+
+.image-viewer.is-open{
+    display:flex;
+}
+
+.image-viewer-content{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:16px;
+    max-width:100%;
+    max-height:100%;
+}
+
+.image-viewer img{
+    transition:opacity .2s ease,transform .2s ease;
+}
+
+.image-viewer img.slide-next{
+    animation:imageSlideNext .28s ease;
+}
+
+.image-viewer img.slide-prev{
+    animation:imageSlidePrev .28s ease;
+}
+
+@keyframes imageSlideNext{
+    from{opacity:.35;transform:translateX(32px)}
+    to{opacity:1;transform:translateX(0)}
+}
+
+@keyframes imageSlidePrev{
+    from{opacity:.35;transform:translateX(-32px)}
+    to{opacity:1;transform:translateX(0)}
+}
+
+.image-viewer img{
+    display:block;
+    max-width:min(92vw,1200px);
+    max-height:82vh;
+    object-fit:contain;
+    border:2px solid rgba(56,189,248,.75);
+    border-radius:16px;
+    box-shadow:0 0 45px rgba(56,189,248,.25);
+}
+
+.image-viewer-nav{
+    position:fixed;
+    top:50%;
+    z-index:1;
+    display:flex;
+    width:48px;
+    height:48px;
+    align-items:center;
+    justify-content:center;
+    border:1px solid rgba(255,255,255,.35);
+    border-radius:50%;
+    background:rgba(30,41,59,.92);
+    color:white;
+    font-size:30px;
+    line-height:1;
+    cursor:pointer;
+    transform:translateY(-50%);
+    transition:background .2s ease,transform .2s ease;
+}
+
+.image-viewer-nav:hover{
+    background:#0284c7;
+    transform:translateY(-50%) scale(1.08);
+}
+
+.image-viewer-nav:focus-visible{
+    outline:2px solid #38bdf8;
+    outline-offset:3px;
+}
+
+.image-viewer-prev{
+    left:24px;
+}
+
+.image-viewer-next{
+    right:24px;
+}
+
+.image-viewer-nav[hidden]{
+    display:none;
+}
+
+.image-viewer-caption{
+    color:#e2e8f0;
+    text-align:center;
+}
+
+.image-viewer-close{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:1;
+    width:44px;
+    height:44px;
+    border:1px solid rgba(255,255,255,.35);
+    border-radius:50%;
+    background:#1e293b;
+    color:white;
+    font-size:28px;
+    cursor:pointer;
+}
+
+.image-viewer-close:focus-visible{
+    outline:2px solid #38bdf8;
+    outline-offset:3px;
+}
+
+#particles{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+}
+
+.particles::before,
+.particles::after{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:#38bdf8;
+    filter:blur(150px);
+    opacity:.15;
+}
+
+.particles::before{
+    top:-150px;
+    left:-150px;
+}
+
+.particles::after{
+    bottom:-150px;
+    right:-150px;
+}
+
+/* SCROLL REVEAL */
+
+.reveal,
+.reveal-left,
+.reveal-right,
+.reveal-zoom{
+    opacity:0;
+    transition:opacity .8s ease, transform .8s ease;
+}
+
+.reveal{
+    transform:translateY(45px);
+}
+
+.reveal-left{
+    transform:translateX(-70px);
+}
+
+.reveal-right{
+    transform:translateX(70px);
+}
+
+.reveal-zoom{
+    transform:scale(.92);
+}
+
+.reveal.active,
+.reveal-left.active,
+.reveal-right.active,
+.reveal-zoom.active{
+    opacity:1;
+    transform:none;
+}
+
+@media(prefers-reduced-motion:reduce){
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .reveal-zoom,
+    .card,
+    .hero-content h1 .name{
+        opacity:1;
+        transform:none;
+        transition:none;
+        animation:none;
+    }
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:30px;
+    border-top:1px solid #334155;
+    color:#94a3b8;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+nav{
+    padding:14px 5%;
+    flex-wrap:nowrap;
+    z-index:1000;
+}
+
+.logo{
+    font-size:24px;
+}
+
+nav .nav-links{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:min(280px,100vw);
+    height:100vh;
+    height:100dvh;
+    padding:80px 24px 24px;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:30px;
+    background:rgba(2,6,23,.98);
+    backdrop-filter:blur(20px);
+    visibility:hidden;
+    pointer-events:none;
+    transition:right .5s ease,visibility 0s linear .5s;
+    z-index:999;
+}
+
+nav .nav-links.active{
+    right:0;
+    visibility:visible;
+    pointer-events:auto;
+    transition:right .5s ease;
+}
+
+nav .nav-links li{
+    list-style:none;
+}
+
+nav .nav-links a{
+    color:#fff;
+    font-size:20px;
+    text-decoration:none;
+}
+
+nav .language-switch{
+    margin-left:auto;
+    margin-right:20px;
+}
+
+nav .lang-btn{
+    padding:8px 10px;
+}
+
+nav .hamburger{
+    display:flex;
+}
+
+.hero{
+    flex-direction:column-reverse;
+    text-align:center;
+    padding-top:120px;
+}
+
+section[id]{
+    scroll-margin-top:120px;
+}
+
+.section-title{
+    font-size:32px;
+}
+
+.modal-content{
+    padding:36px 24px 28px;
+}
+
+.hero-content h1{
+    font-size:42px;
+}
+
+.hero-image img{
+    width:260px;
+    height:260px;
+}
+
+.image-viewer{
+    padding:16px;
+}
+
+.image-viewer img{
+    max-width:94vw;
+    max-height:78vh;
+}
+
+.image-viewer-prev{
+    left:10px;
+}
+
+.image-viewer-next{
+    right:10px;
+}
+
+.image-viewer-nav{
+    width:42px;
+    height:42px;
+}
+
+.projects{
+    grid-template-columns:1fr;
+}
+
+.card img{
+    height:250px;
+}
+
+.card::after{
+    top:125px;
+}
+}
+
+@media(prefers-reduced-motion:reduce){
+    .image-viewer img.slide-next,
+    .image-viewer img.slide-prev{
+        animation:none;
     }
 }
 </style>
 </head>
 
-<body>
+<body class="is-loading">
 
-<div class="container">
-
-    <h1>❤️ VISTA VANI ❤️</h1>
-
-    <p>
-        UDAH NGANTUK?
-        Semoga harimu menyenangkan yaaaahh ✨
-    </p>
-
-    <div class="menu-grid">
-
-        <div class="card">
-            <img src="Designer (1).png" alt="Lari">
-
-            <div class="card-content">
-                <div class="price">LARI</div>
-
-                <button onclick="kirimWA('LARI BARENG')">
-                    Pilih
-                </button>
-            </div>
+<div id="loader" role="status" aria-live="polite">
+    <div class="loader-content">
+        <h3 class="welcome">Welcome To</h3>
+        <h1 class="name">Muhammad Levi Sutansyah</h1>
+        <p class="subtitle">Professional Portfolio</p>
+        <div class="loading-bar" aria-hidden="true">
+            <span></span>
         </div>
-
-        <div class="card">
-            <img src="Designer (2).png" alt="Ngopi">
-
-            <div class="card-content">
-                <div class="price">NGOPI</div>
-
-                <button onclick="kirimWA('NGOPI BARENG')">
-                    Pilih
-                </button>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="Designer (3).png" alt="Makan">
-
-            <div class="card-content">
-                <div class="price">MAKAN</div>
-
-                <button onclick="kirimWA('MAKAN BARENG')">
-                    Pilih
-                </button>
-            </div>
-        </div>
-
     </div>
-
-    <button class="love-btn" onclick="tampilPesan()">
-        Klik Aku 💌
-    </button>
-
-    <div id="pesan">
-        Aku sayang kamu hari ini, besok, dan selamanya ❤️
-        <small>By Vays ❤️</small>
-    </div>
-
 </div>
 
+<div id="particles" class="particles"></div>
+
+<nav>
+    <div class="logo">LEVI.</div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#about" data-i18n="navAbout">Tentang</a></li>
+        <li><a href="#project" data-i18n="navProjects">Project</a></li>
+        <li><a href="#skill" data-i18n="navSkills">Skill</a></li>
+        <li><a href="#certifications" data-i18n="navCertifications">Certifications</a></li>
+        <li><a href="#contact" data-i18n="navContact">Kontak</a></li>
+    </ul>
+
+    <div class="language-switch" aria-label="Pilih bahasa" data-i18n-aria="languageLabel">
+        <button class="lang-btn active" type="button" data-language="id" onclick="changeLanguage('id')" aria-label="Bahasa Indonesia" aria-pressed="true">🇮🇩 ID</button>
+        <button class="lang-btn" type="button" data-language="en" onclick="changeLanguage('en')" aria-label="English" aria-pressed="false">🇬🇧 EN</button>
+    </div>
+
+    <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu" data-i18n-aria="openMenuLabel" aria-controls="navLinks" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</nav>
+
+<section class="hero">
+
+    <div class="hero-content">
+        <h1><span class="greeting" data-i18n="heroGreeting">Halo, Saya </span><span class="name">Muhammad Levi Sutansyah</span></h1>
+        <p data-i18n="heroDescription">
+            HR Professional, Port Operator, dan Creative Digital Creator.
+            Berpengalaman dalam HR Management, Maritime Operations,
+            Business Development, dan AI Content Creation.
+        </p>
+
+        <a href="#project" class="btn" data-i18n="portfolioButton">Lihat Portofolio</a>
+    </div>
+
+    <div class="hero-image">
+        <button class="image-button" type="button" aria-haspopup="dialog" aria-label="Perbesar foto profil" data-i18n-aria="profileImageLabel">
+            <img src="2.png" alt="Portrait of Muhammad Levi Sutansyah in a white shirt and blue high-visibility safety vest.">
+        </button>
+    </div>
+
+</section>
+
+<section id="about" class="reveal">
+    <h2 class="section-title" data-i18n="aboutTitle">Tentang Saya</h2>
+
+    <div class="about">
+        <p data-i18n="aboutDescription">
+            Saya memiliki pengalaman dalam pengelolaan SDM,
+            operasional pelabuhan, dokumentasi perusahaan,
+            digital branding, serta pengembangan workflow AI
+            untuk otomatisasi konten dan bisnis.
+        </p>
+    </div>
+</section>
+
+<section id="project" class="reveal-left">
+    <h2 class="section-title" data-i18n="projectsTitle">Project Terbaru</h2>
+
+    <div class="projects">
+
+        <button class="card" type="button" data-title="Port Management" data-description="Sistem pengelolaan operasional pelabuhan dan kapal yang mencakup jadwal kapal, koordinasi operasional, dan pelaporan aktivitas pelabuhan." data-description-en="A port and vessel operations management system covering vessel schedules, operational coordination, and activity reporting." data-action-label="Lihat detail" aria-haspopup="dialog">
+            <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Ilustrasi kapal kargo untuk galeri Port Management." loading="lazy" decoding="async">
+            <div class="card-content">
+                <h3>Port Management</h3>
+                <p data-i18n="portCardDescription">Sistem pengelolaan operasional pelabuhan dan kapal.</p>
+            </div>
+        </button>
+
+        <button class="card" type="button" data-title="AI Automation" data-description="Workflow otomatis untuk pembuatan konten YouTube Shorts, mulai dari ideasi, penulisan naskah, produksi video, hingga penjadwalan publikasi." data-description-en="An automated workflow for creating YouTube Shorts, from ideation and scriptwriting to video production and publishing." data-action-label="Lihat detail" aria-haspopup="dialog">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy" decoding="async">
+            <div class="card-content">
+                <h3>AI Automation</h3>
+                <p data-i18n="aiCardDescription">Workflow otomatis untuk pembuatan konten YouTube Shorts.</p>
+            </div>
+        </button>
+
+        <button class="card" type="button" data-title="Business Analytics" data-description="Dashboard KPI dan laporan bisnis berbasis data untuk memantau performa, menemukan tren, dan mendukung pengambilan keputusan." data-description-en="A data-driven KPI dashboard and business reporting system to track performance, identify trends, and support decision-making." data-action-label="Lihat detail" aria-haspopup="dialog">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Ilustrasi dashboard Business Analytics." loading="lazy" decoding="async">
+            <div class="card-content">
+                <h3>Business Analytics</h3>
+                <p data-i18n="analyticsCardDescription">Dashboard KPI dan laporan bisnis berbasis data.</p>
+            </div>
+        </button>
+
+    </div>
+</section>
+
+<section id="skill" class="reveal-right">
+    <h2 class="section-title" data-i18n="skillsTitle">Keahlian</h2>
+
+    <div class="skills">
+
+        <div class="skill">
+            <h3>HR Management</h3>
+        </div>
+
+        <div class="skill">
+            <h3 data-i18n="maritimeSkill">Maritime Operation</h3>
+        </div>
+
+        <div class="skill">
+            <h3>AI Automation</h3>
+        </div>
+
+        <div class="skill">
+            <h3>Digital Branding</h3>
+        </div>
+
+        <div class="skill">
+            <h3>Video Production</h3>
+        </div>
+
+        <div class="skill">
+            <h3>Data Analytics</h3>
+        </div>
+
+    </div>
+</section>
+
+<section id="certifications" class="reveal-zoom">
+    <h2 class="section-title" data-i18n="certificationsTitle">Certifications</h2>
+
+    <div class="certifications">
+        <a class="certificate-card" href="SERTIFIKAT%20BKI.pdf" target="_blank" rel="noopener noreferrer" aria-label="Buka file PDF Marine Surveyor - BKI">
+            <div class="cert-icon" aria-hidden="true">⚓</div>
+            <h3>Marine Surveyor - BKI</h3>
+            <p data-i18n="marineSafetyDescription">Maritime Safety &amp; Operational Management</p>
+            <span>2026</span>
+        </a>
+
+        <div class="certificate-card">
+            <div class="cert-icon" aria-hidden="true">🛡️</div>
+            <h3>International Ship and Port Facility Security Code </h3>
+            <p data-i18n="marineSafetyDescription">Maritime Safety &amp; Operational Management - ISPS Code</p>
+            <span>2026</span>
+        </div>
+        <a class="certificate-card" href="E-Sertifikat%20BHRP%20dan%20AHRP.pdf" target="_blank" rel="noopener noreferrer" aria-label="Buka file PDF sertifikat Human Resource">
+            <div class="cert-icon" aria-hidden="true">👥</div>
+            <h3>Human Resource Management</h3>
+            <p data-i18n="hrCertificationDescription">HR Development &amp; Employee Relations</p>
+            <span>2023</span>
+        </a>
+
+        <div class="certificate-card">
+            <div class="cert-icon" aria-hidden="true">🤖</div>
+            <h3>AI Automation Specialist</h3>
+            <p data-i18n="aiCertificationDescription">Workflow Automation &amp; Artificial Intelligence</p>
+            <span>2026</span>
+        </div>
+
+        <div class="certificate-card">
+            <div class="cert-icon" aria-hidden="true">📊</div>
+            <h3>Data Analytics</h3>
+            <p data-i18n="dataCertificationDescription">Business Intelligence &amp; Dashboard Reporting</p>
+            <span>2026</span>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="reveal-zoom">
+    <h2 class="section-title" data-i18n="contactTitle">Kontak</h2>
+
+    <div class="contact">
+        <p>📧 <a href="mailto:levisutansyah@email.com">levisutansyah@email.com</a></p>
+        <p>📱 <a href="https://wa.me/6281261685327" target="_blank" rel="noopener noreferrer" aria-label="Hubungi melalui WhatsApp">+62 812-6168-5327</a></p>
+        <p data-i18n="location">📍 Jawa Timur, Indonesia</p>
+    </div>
+</section>
+
+<footer>
+    <span data-i18n="footer">© 2026 Levi Portfolio. Hak Cipta Dilindungi.</span>
+</footer>
+
+<aside class="support-widget" aria-label="Customer service">
+    <section class="support-panel" id="supportPanel" aria-labelledby="supportTitle" hidden>
+        <header class="support-header">
+            <div class="support-avatar" aria-hidden="true">🤖</div>
+            <div class="support-heading">
+                <h2 id="supportTitle" data-i18n="supportTitle">Asisten AI Levi</h2>
+                <p data-i18n="supportStatus">Siap membantu</p>
+            </div>
+            <button class="support-close" id="supportClose" type="button" aria-label="Tutup chat" data-i18n-aria="supportCloseLabel">×</button>
+        </header>
+        <div class="support-messages" id="supportMessages" role="log" aria-live="polite" aria-relevant="additions text">
+            <div class="support-message assistant" data-i18n="supportGreeting">Halo! Saya asisten virtual Levi. Ada yang ingin Anda tanyakan tentang layanan, proyek, sertifikasi, atau kontak?</div>
+        </div>
+        <div class="support-suggestions" aria-label="Pertanyaan umum" data-i18n-aria="supportSuggestionsLabel">
+            <button class="support-suggestion" type="button" data-chat-question="project" data-i18n="supportProjectsSuggestion">Proyek</button>
+            <button class="support-suggestion" type="button" data-chat-question="services" data-i18n="supportServicesSuggestion">Layanan</button>
+            <button class="support-suggestion" type="button" data-chat-question="contact" data-i18n="supportContactSuggestion">Kontak</button>
+        </div>
+        <form class="support-form" id="supportForm">
+            <input class="support-input" id="supportInput" type="text" autocomplete="off" maxlength="500" required aria-label="Tulis pertanyaan" data-i18n-aria="supportInputLabel" placeholder="Tulis pertanyaan..." data-i18n-placeholder="supportInputPlaceholder">
+            <button class="support-send" type="submit" data-i18n="supportSend">Kirim</button>
+        </form>
+    </section>
+    <button class="support-toggle" id="supportToggle" type="button" aria-expanded="false" aria-controls="supportPanel" aria-label="Buka layanan pelanggan" data-i18n-aria="supportOpenLabel">
+        <span class="support-status" aria-hidden="true"></span>
+        <span data-i18n="supportButton">Tanya AI</span>
+    </button>
+</aside>
+
+<div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+        <button class="modal-close" type="button" aria-label="Tutup" data-i18n-aria="closeLabel">×</button>
+        <h3 id="modal-title"></h3>
+        <p id="modal-description"></p>
+    </div>
+</div>
+
+<div class="image-viewer" id="image-viewer" role="dialog" aria-modal="true" aria-labelledby="image-viewer-caption">
+    <button class="image-viewer-close" type="button" aria-label="Tutup foto" data-i18n-aria="closeImageLabel">×</button>
+    <button class="image-viewer-nav image-viewer-prev" type="button" aria-label="Foto sebelumnya" data-i18n-aria="previousImageLabel" hidden>‹</button>
+    <div class="image-viewer-content">
+        <img id="image-viewer-image" src="" alt="">
+        <p class="image-viewer-caption" id="image-viewer-caption" aria-live="polite"></p>
+    </div>
+    <button class="image-viewer-nav image-viewer-next" type="button" aria-label="Foto berikutnya" data-i18n-aria="nextImageLabel" hidden>›</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
 <script>
+const modal = document.getElementById("project-modal");
+const modalTitle = document.getElementById("modal-title");
+const modalDescription = document.getElementById("modal-description");
+const modalClose = modal.querySelector(".modal-close");
+const imageViewer = document.getElementById("image-viewer");
+const imageViewerImage = document.getElementById("image-viewer-image");
+const imageViewerCaption = document.getElementById("image-viewer-caption");
+const imageViewerClose = imageViewer.querySelector(".image-viewer-close");
+const imageViewerPrevious = imageViewer.querySelector(".image-viewer-prev");
+const imageViewerNext = imageViewer.querySelector(".image-viewer-next");
+const hamburger = document.getElementById("hamburger");
+const navLinks = document.getElementById("navLinks");
+const supportPanel = document.getElementById("supportPanel");
+const supportToggle = document.getElementById("supportToggle");
+const supportClose = document.getElementById("supportClose");
+const supportMessages = document.getElementById("supportMessages");
+const supportForm = document.getElementById("supportForm");
+const supportInput = document.getElementById("supportInput");
+let lastCard;
+let lastImageTrigger;
+let activeProjectGallery = [];
+let activeProjectImageIndex = 0;
+let activeProjectTitle = "";
+let swipeStartX = null;
 
-function tampilPesan(){
-    document.getElementById("pesan").style.display="block";
+const projectGalleryExtras = {
+    "Business Analytics": [
+        {
+            src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85",
+            alt: "Ilustrasi dashboard data dan visualisasi Business Analytics."
+        },
+        {
+            src: "https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=1200&q=85",
+            alt: "Ilustrasi grafik dan laporan Business Analytics."
+        }
+    ]
+};
+const translations = {
+    id: {
+        languageLabel: "Pilih bahasa",
+        navAbout: "Tentang",
+        navProjects: "Project",
+        navSkills: "Skill",
+        navCertifications: "Sertifikasi",
+        navContact: "Kontak",
+        heroGreeting: "Halo, Saya ",
+        heroDescription: "HR Professional, Port Operator, dan Creative Digital Creator. Berpengalaman dalam HR Management, Maritime Operations, Business Development, dan AI Content Creation.",
+        portfolioButton: "Lihat Portofolio",
+        aboutTitle: "Tentang Saya",
+        aboutDescription: "Saya memiliki pengalaman dalam pengelolaan SDM, operasional pelabuhan, dokumentasi perusahaan, digital branding, serta pengembangan workflow AI untuk otomatisasi konten dan bisnis.",
+        projectsTitle: "Project Terbaru",
+        portCardDescription: "Sistem pengelolaan operasional pelabuhan dan kapal.",
+        aiCardDescription: "Workflow otomatis untuk pembuatan konten YouTube Shorts.",
+        analyticsCardDescription: "Dashboard KPI dan laporan bisnis berbasis data.",
+        skillsTitle: "Keahlian",
+        maritimeSkill: "Operasi Maritim",
+        certificationsTitle: "Sertifikasi",
+        marineSafetyDescription: "Pemeriksaan, Penelitian, Penilaian, Verifikasi  dan Pelaporan Kondisi Objek Maritim",
+        hrCertificationDescription: "Pengembangan SDM dan Hubungan Karyawan",
+        aiCertificationDescription: "Otomatisasi Workflow dan Kecerdasan Buatan",
+        dataCertificationDescription: "Business Intelligence dan Pelaporan Dashboard",
+        contactTitle: "Kontak",
+        location: "📍 Jawa Timur, Indonesia",
+        footer: "© 2026 Levi Portfolio. Hak Cipta Dilindungi.",
+        closeLabel: "Tutup",
+        closeImageLabel: "Tutup foto",
+        previousImageLabel: "Foto sebelumnya",
+        nextImageLabel: "Foto berikutnya",
+        profileImageLabel: "Perbesar foto profil",
+        openMenuLabel: "Buka menu",
+        closeMenuLabel: "Tutup menu",
+        supportTitle: "Asisten AI Levi",
+        supportStatus: "FAQ otomatis • siap membantu",
+        supportGreeting: "Halo! Saya FAQ otomatis Levi. Tanyakan tentang profil, pengalaman, proyek, layanan, keahlian, sertifikasi, lokasi, kontak, atau harga.",
+        supportProjectsSuggestion: "Proyek",
+        supportServicesSuggestion: "Layanan",
+        supportContactSuggestion: "Kontak",
+        supportInputLabel: "Tulis pertanyaan",
+        supportInputPlaceholder: "Tulis pertanyaan...",
+        supportSend: "Kirim",
+        supportButton: "Tanya AI",
+        supportOpenLabel: "Buka layanan pelanggan",
+        supportCloseLabel: "Tutup chat",
+        supportSuggestionsLabel: "Pertanyaan umum",
+        supportTopicsReply: "Saya dapat menjawab pertanyaan tentang profil dan pengalaman Levi, proyek, layanan, keahlian, sertifikasi, lokasi, kontak, dan informasi harga yang tercantum di portofolio.",
+        supportAboutReply: "Muhammad Levi Sutansyah adalah profesional HR, operator pelabuhan, dan kreator digital. Pengalamannya mencakup pengelolaan SDM, operasional maritim, business development, dan pembuatan konten AI.",
+        supportExperienceReply: "Pengalaman Levi mencakup HR management, operasional pelabuhan dan kapal, dokumentasi perusahaan, digital branding, business development, serta workflow AI untuk otomatisasi konten dan bisnis.",
+        supportProjectReply: "Portofolio ini mencakup Port Management, AI Automation, dan Business Analytics. Pilih kartu proyek untuk membaca detail atau melihat galerinya.",
+        supportPortProjectReply: "Port Management adalah konsep sistem pengelolaan operasional pelabuhan dan kapal. Buka kartu Port Management untuk melihat detail proyek.",
+        supportAutomationProjectReply: "AI Automation menampilkan workflow otomatis untuk membantu pembuatan konten YouTube Shorts. Buka kartu AI Automation untuk melihat detailnya.",
+        supportAnalyticsProjectReply: "Business Analytics berfokus pada dashboard KPI dan laporan berbasis data. Kartu proyeknya dapat dibuka untuk melihat detail dan galeri gambar.",
+        supportServicesReply: "Layanan dan pengalaman meliputi HR Management, operasional maritim, AI Automation, digital branding, produksi video, dan data analytics.",
+        supportSkillsReply: "Keahlian yang ditampilkan meliputi HR Management, Maritime Operations, AI Automation, Digital Branding, Video Production, dan Data Analytics.",
+        supportCertificateReply: "Halaman ini menampilkan sertifikasi di bidang maritim, HR, AI Automation, dan Data Analytics. PDF yang tersedia dapat dibuka dari kartu Marine Surveyor - BKI dan Human Resource Management.",
+        supportLocationReply: "Levi berdomisili di Jawa Timur, Indonesia.",
+        supportContactReply: "Informasi kontak tersedia di bagian Kontak pada halaman ini.",
+        supportFallbackReply: "Maaf, saya belum menemukan jawaban yang tepat. Saya dapat membantu menjawab pertanyaan tentang profil, pengalaman, proyek, layanan, keahlian, sertifikasi, lokasi, kontak, atau harga.",
+        supportPriceReply: "Informasi harga belum dicantumkan di portofolio."
+    },
+    en: {
+        languageLabel: "Choose language",
+        navAbout: "About",
+        navProjects: "Projects",
+        navSkills: "Skills",
+        navCertifications: "Certifications",
+        navContact: "Contact",
+        heroGreeting: "Hello, I'm ",
+        heroDescription: "HR professional, port operator, and creative digital creator. Experienced in HR management, maritime operations, business development, and AI content creation.",
+        portfolioButton: "View Portfolio",
+        aboutTitle: "About Me",
+        aboutDescription: "I have experience in human resources management, port operations, corporate documentation, digital branding, and developing AI workflows for content and business automation.",
+        projectsTitle: "Latest Projects",
+        portCardDescription: "A port and vessel operations management system.",
+        aiCardDescription: "An automated workflow for creating YouTube Shorts.",
+        analyticsCardDescription: "A data-driven KPI dashboard and business reporting system.",
+        skillsTitle: "Skills",
+        maritimeSkill: "Maritime Operations",
+        certificationsTitle: "Certifications",
+        marineSafetyDescription: "Pemeriksaan, Penelitian, Penilaian, Verifikasi  dan Pelaporan Kondisi Objek Maritim",
+        hrCertificationDescription: "Pengembangan SDM dan Hubungan Karyawan",
+        aiCertificationDescription: "Otomatisasi Workflow dan Kecerdasan Buatan",
+        dataCertificationDescription: "Business Intelligence dan Pelaporan Dashboard",
+        contactTitle: "Contact",
+        location: "📍 East Java, Indonesia",
+        footer: "© 2026 Levi Portfolio. All Rights Reserved.",
+        closeLabel: "Close",
+        closeImageLabel: "Close image",
+        previousImageLabel: "Previous image",
+        nextImageLabel: "Next image",
+        profileImageLabel: "Enlarge profile photo",
+        openMenuLabel: "Open menu",
+        closeMenuLabel: "Close menu",
+        supportTitle: "Levi AI Assistant",
+        supportStatus: "Automated FAQ • ready to help",
+        supportGreeting: "Hi! I'm Levi's automated FAQ assistant. Ask about his profile, experience, projects, services, skills, certificates, location, contact details, or pricing.",
+        supportProjectsSuggestion: "Projects",
+        supportServicesSuggestion: "Services",
+        supportContactSuggestion: "Contact",
+        supportInputLabel: "Type your question",
+        supportInputPlaceholder: "Type your question...",
+        supportSend: "Send",
+        supportButton: "Ask AI",
+        supportOpenLabel: "Open customer service",
+        supportCloseLabel: "Close chat",
+        supportSuggestionsLabel: "Common questions",
+        supportTopicsReply: "I can answer questions about Levi's profile and experience, projects, services, skills, certificates, location, contact details, and pricing information listed in the portfolio.",
+        supportAboutReply: "Muhammad Levi Sutansyah is an HR professional, port operator, and digital creator. His background includes human resources, maritime operations, business development, and AI content creation.",
+        supportExperienceReply: "Levi's experience includes HR management, port and vessel operations, corporate documentation, digital branding, business development, and AI workflows for content and business automation.",
+        supportProjectReply: "This portfolio includes Port Management, AI Automation, and Business Analytics. Select a project card to read details or view its gallery.",
+        supportPortProjectReply: "Port Management is a concept for managing port and vessel operations. Open the Port Management card to see its details.",
+        supportAutomationProjectReply: "AI Automation features an automated workflow to help create YouTube Shorts. Open the AI Automation card for details.",
+        supportAnalyticsProjectReply: "Business Analytics focuses on KPI dashboards and data-driven reporting. Open its project card to view details and the image gallery.",
+        supportServicesReply: "Services and experience include HR Management, maritime operations, AI Automation, digital branding, video production, and data analytics.",
+        supportSkillsReply: "The listed skills include HR Management, Maritime Operations, AI Automation, Digital Branding, Video Production, and Data Analytics.",
+        supportCertificateReply: "This page lists certificates in maritime, HR, AI Automation, and Data Analytics. Available PDFs can be opened from the Marine Surveyor - BKI and Human Resource Management cards.",
+        supportLocationReply: "Levi is based in East Java, Indonesia.",
+        supportContactReply: "Contact information is available in the Contact section of this page.",
+        supportFallbackReply: "Sorry, I couldn't find a suitable answer. I can answer questions about the profile, experience, projects, services, skills, certificates, location, contact details, or pricing.",
+        supportPriceReply: "Pricing isn't listed in the portfolio."
+    }
+};
+
+function changeLanguage(language){
+    const text = translations[language];
+    if(!text) return;
+
+    localStorage.setItem("portfolioLanguage", language);
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        if(text[key]) element.textContent = text[key];
+    });
+
+    document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+        const key = element.dataset.i18nAria;
+        if(text[key]) element.setAttribute("aria-label", text[key]);
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+        const key = element.dataset.i18nPlaceholder;
+        if(text[key]) element.setAttribute("placeholder", text[key]);
+    });
+
+    document.querySelectorAll(".language-switch [data-language]").forEach((button) => {
+        const isActive = button.dataset.language === language;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+    });
+
+    hamburger.setAttribute(
+        "aria-label",
+        translations[language][hamburger.getAttribute("aria-expanded") === "true"
+            ? "closeMenuLabel"
+            : "openMenuLabel"]
+    );
+
+    document.querySelectorAll(".card").forEach((card) => {
+        if(!card.dataset.descriptionId){
+            card.dataset.descriptionId = card.dataset.description;
+        }
+        card.dataset.description = language === "en"
+            ? card.dataset.descriptionEn
+            : card.dataset.descriptionId;
+        card.dataset.actionLabel = language === "en" ? "View details" : "Lihat detail";
+    });
+
+    if(lastCard && modal.classList.contains("is-open")){
+        modalTitle.textContent = lastCard.dataset.title;
+        modalDescription.textContent = lastCard.dataset.description;
+    }
 }
 
-function kirimWA(pilihan){
+const savedLanguage = localStorage.getItem("portfolioLanguage");
+changeLanguage(savedLanguage === "en" ? "en" : "id");
 
-    const nomor = "6281261685327";
-
-    let pesan =
-`❤️ REPORT PILIHAN VISTA ❤️
-
-Pilihan :
-${pilihan}
-
-Tanggal :
-${new Date().toLocaleString('id-ID')}
-
-Website By Vays ❤️`;
-
-    window.open(`https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}`, "_blank");
+function setNavigationOpen(isOpen){
+    navLinks.classList.toggle("active", isOpen);
+    hamburger.classList.toggle("active", isOpen);
+    hamburger.setAttribute("aria-expanded", String(isOpen));
+    const language = document.documentElement.lang === "en" ? "en" : "id";
+    hamburger.setAttribute("aria-label", translations[language][isOpen ? "closeMenuLabel" : "openMenuLabel"]);
 }
 
-function createHeart(){
+hamburger.addEventListener("click", () => {
+    setNavigationOpen(hamburger.getAttribute("aria-expanded") !== "true");
+});
 
-    const heart=document.createElement("div");
+navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setNavigationOpen(false));
+});
 
-    heart.className="heart";
-    heart.innerHTML="❤️";
+function addSupportMessage(message, sender){
+    const bubble = document.createElement("div");
+    bubble.className = `support-message ${sender}`;
+    bubble.textContent = message;
 
-    heart.style.left=Math.random()*100+"vw";
-    heart.style.fontSize=(Math.random()*20+15)+"px";
-    heart.style.animationDuration=(Math.random()*4+3)+"s";
-
-    document.body.appendChild(heart);
-
-    setTimeout(()=>{
-        heart.remove();
-    },7000);
+    supportMessages.appendChild(bubble);
+    supportMessages.scrollTop = supportMessages.scrollHeight;
 }
 
-setInterval(createHeart,300);
+function getSupportResponse(question){
+    const language = document.documentElement.lang === "en" ? "en" : "id";
+    const text = translations[language];
+    const normalized = question
+        .normalize("NFKD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+    const words = normalized.split(/[^a-z0-9]+/).filter(Boolean);
+    const containsAny = (terms) => terms.some((term) =>
+        term.includes(" ") ? normalized.includes(term) : words.includes(term)
+    );
 
+    if(containsAny(["halo", "hai", "hello", "hi", "hey"])){
+        return {message:text.supportGreeting};
+    }
+    if(containsAny(["bisa dibantu", "apa yang bisa", "tanya apa", "ask about", "what can", "help with"])){
+        return {message:text.supportTopicsReply};
+    }
+    if(containsAny(["harga", "biaya", "tarif", "price", "pricing", "cost", "quote"])){
+        return {message:text.supportPriceReply};
+    }
+    if(containsAny(["kontak", "hubungi", "menghubungi", "whatsapp", "email", "contact", "reach", "phone", "telepon"])){
+        return {message:text.supportContactReply};
+    }
+    if(containsAny(["lokasi", "domisili", "location", "based", "where"])){
+        return {message:text.supportLocationReply};
+    }
+    if(containsAny(["sertifikat", "sertifikasi", "certificate", "certificates", "certification", "certifications", "bki", "bhrp", "ahrp"])){
+        return {message:text.supportCertificateReply};
+    }
+    if(containsAny(["port management", "pelabuhan", "kapal", "port operations"])){
+        return {message:text.supportPortProjectReply};
+    }
+    if(containsAny(["ai automation", "automation", "otomatisasi", "youtube", "shorts"])){
+        return {message:text.supportAutomationProjectReply};
+    }
+    if(containsAny(["business analytics", "analytics", "analitik", "dashboard", "kpi"])){
+        return {message:text.supportAnalyticsProjectReply};
+    }
+    if(containsAny(["nama", "siapa", "about me", "about levi", "profile", "profil", "who", "pekerjaan", "job", "profession", "occupation", "role"])){
+        return {message:text.supportAboutReply};
+    }
+    if(containsAny(["pengalaman", "experience", "background", "karier", "career"])){
+        return {message:text.supportExperienceReply};
+    }
+    if(containsAny(["proyek", "project", "port management", "business analytics", "portfolio", "automation"])){
+        return {message:text.supportProjectReply};
+    }
+    if(containsAny(["keahlian", "skill", "skills", "kemampuan", "expertise"])){
+        return {message:text.supportSkillsReply};
+    }
+    if(containsAny(["layanan", "jasa", "service", "services", "offerings", "hr", "sdm", "maritim", "maritime", "branding", "analytics", "data"])){
+        return {message:text.supportServicesReply};
+    }
+    return {message:text.supportFallbackReply};
+}
+
+function answerSupportQuestion(question){
+    const cleanQuestion = question.trim();
+    if(!cleanQuestion) return;
+
+    addSupportMessage(cleanQuestion, "user");
+    const response = getSupportResponse(cleanQuestion);
+    addSupportMessage(response.message, "assistant");
+}
+
+supportToggle.addEventListener("click", () => {
+    const isOpening = supportPanel.hidden;
+    supportPanel.hidden = !isOpening;
+    supportToggle.setAttribute("aria-expanded", String(isOpening));
+    if(isOpening) supportInput.focus();
+});
+
+supportClose.addEventListener("click", () => {
+    supportPanel.hidden = true;
+    supportToggle.setAttribute("aria-expanded", "false");
+    supportToggle.focus();
+});
+
+supportForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    answerSupportQuestion(supportInput.value);
+    supportInput.value = "";
+    supportInput.focus();
+});
+
+document.querySelectorAll("[data-chat-question]").forEach((button) => {
+    button.addEventListener("click", () => {
+        answerSupportQuestion(button.dataset.chatQuestion);
+    });
+});
+
+const loader = document.getElementById("loader");
+const loaderStartedAt = performance.now();
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function finishLoading(){
+    const minimumDisplayTime = prefersReducedMotion ? 0 : 3000;
+    const remainingTime = Math.max(0, minimumDisplayTime - (performance.now() - loaderStartedAt));
+
+    window.setTimeout(() => {
+        loader.classList.add("hide-loader");
+        window.setTimeout(() => {
+            document.body.classList.remove("is-loading");
+            if(window.location.hash){
+                if(window.location.protocol === "file:"){
+                    window.location.hash = "";
+                }else{
+                    window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+                }
+            }
+            window.scrollTo(0, 0);
+        }, prefersReducedMotion ? 0 : 1000);
+    }, remainingTime);
+}
+
+if(document.readyState === "complete"){
+    finishLoading();
+}else{
+    window.addEventListener("load", finishLoading, { once:true });
+}
+
+function openImageViewer(image, trigger, caption, projectCard = null){
+    lastImageTrigger = trigger;
+    activeProjectTitle = projectCard ? projectCard.dataset.title : "";
+    activeProjectGallery = projectCard
+        ? [
+            {
+                src: image.currentSrc || image.src,
+                alt: image.alt || caption
+            },
+            ...(projectGalleryExtras[activeProjectTitle] || [])
+        ]
+        : [];
+    activeProjectImageIndex = 0;
+
+    if(activeProjectGallery.length){
+        updateImageViewer(activeProjectGallery[activeProjectImageIndex]);
+    }else{
+        updateImageViewer({src: image.currentSrc || image.src, alt: image.alt || caption}, caption);
+    }
+
+    const hasMultipleSlides = activeProjectGallery.length > 1;
+    imageViewerPrevious.hidden = !hasMultipleSlides;
+    imageViewerNext.hidden = !hasMultipleSlides;
+    imageViewer.classList.add("is-open");
+    document.body.classList.add("is-viewing-image");
+    imageViewerClose.focus();
+}
+
+function updateImageViewer(image, caption = activeProjectTitle, direction){
+    imageViewerImage.classList.remove("slide-next", "slide-prev");
+    imageViewerImage.src = image.src;
+    imageViewerImage.alt = image.alt || caption;
+    imageViewerCaption.textContent = activeProjectGallery.length
+        ? `${caption} (${activeProjectImageIndex + 1}/${activeProjectGallery.length})`
+        : caption;
+
+    if(direction){
+        void imageViewerImage.offsetWidth;
+        imageViewerImage.classList.add(direction === "next" ? "slide-next" : "slide-prev");
+    }
+}
+
+function showAdjacentProjectImage(direction){
+    if(activeProjectGallery.length < 2) return;
+
+    activeProjectImageIndex = (activeProjectImageIndex + direction + activeProjectGallery.length) % activeProjectGallery.length;
+    updateImageViewer(
+        activeProjectGallery[activeProjectImageIndex],
+        activeProjectTitle,
+        direction > 0 ? "next" : "prev"
+    );
+}
+
+function closeImageViewer(){
+    imageViewer.classList.remove("is-open");
+    document.body.classList.remove("is-viewing-image");
+    imageViewerImage.removeAttribute("src");
+    imageViewerImage.classList.remove("slide-next", "slide-prev");
+    activeProjectGallery = [];
+    activeProjectImageIndex = 0;
+    activeProjectTitle = "";
+    if(lastImageTrigger) lastImageTrigger.focus();
+}
+
+imageViewerPrevious.addEventListener("click", () => showAdjacentProjectImage(-1));
+imageViewerNext.addEventListener("click", () => showAdjacentProjectImage(1));
+
+document.querySelectorAll(".card").forEach((card) => {
+    card.addEventListener("click", (event) => {
+        const image = event.target.closest("img");
+        if(image){
+            openImageViewer(image, card, card.dataset.title, card);
+            return;
+        }
+
+        lastCard = card;
+        modalTitle.textContent = card.dataset.title;
+        modalDescription.textContent = card.dataset.description;
+        modal.classList.add("is-open");
+        modalClose.focus();
+    });
+});
+
+const profileImageButton = document.querySelector(".image-button");
+profileImageButton.addEventListener("click", () => {
+    const image = profileImageButton.querySelector("img");
+    openImageViewer(image, profileImageButton, image.alt);
+});
+
+imageViewerClose.addEventListener("click", closeImageViewer);
+imageViewer.addEventListener("click", (event) => {
+    if(event.target === imageViewer) closeImageViewer();
+});
+
+function closeModal(){
+    modal.classList.remove("is-open");
+    if(lastCard) lastCard.focus();
+}
+
+modalClose.addEventListener("click", closeModal);
+modal.addEventListener("click", (event) => {
+    if(event.target === modal) closeModal();
+});
+
+document.addEventListener("keydown", (event) => {
+    if(event.key === "Escape" && !supportPanel.hidden){
+        supportPanel.hidden = true;
+        supportToggle.setAttribute("aria-expanded", "false");
+        supportToggle.focus();
+    }
+    if(event.key === "Escape" && hamburger.getAttribute("aria-expanded") === "true"){
+        setNavigationOpen(false);
+        hamburger.focus();
+    }
+    if(event.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+    if(imageViewer.classList.contains("is-open")){
+        if(event.key === "Escape") closeImageViewer();
+        if(event.key === "ArrowRight") showAdjacentProjectImage(1);
+        if(event.key === "ArrowLeft") showAdjacentProjectImage(-1);
+    }
+});
+
+imageViewer.addEventListener("pointerdown", (event) => {
+    if(event.pointerType === "touch") swipeStartX = event.clientX;
+});
+
+imageViewer.addEventListener("pointerup", (event) => {
+    if(swipeStartX === null) return;
+    const swipeDistance = event.clientX - swipeStartX;
+    swipeStartX = null;
+    if(Math.abs(swipeDistance) < 50) return;
+    showAdjacentProjectImage(swipeDistance < 0 ? 1 : -1);
+});
+
+imageViewer.addEventListener("pointercancel", () => {
+    swipeStartX = null;
+});
+
+const reveals = document.querySelectorAll(
+    ".reveal, .reveal-left, .reveal-right, .reveal-zoom"
+);
+
+if("IntersectionObserver" in window){
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if(entry.isIntersecting){
+                entry.target.classList.add("active");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold:0.15
+    });
+
+    reveals.forEach((item) => revealObserver.observe(item));
+    const cards = document.querySelectorAll(".card");
+    const cardContainer = document.querySelector(".projects");
+    const cardObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if(entry.isIntersecting){
+                cards.forEach((card, index) => {
+                    window.setTimeout(() => {
+                        card.classList.add("show");
+                    }, index * 200);
+                });
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold:0.15
+    });
+
+    if(cardContainer) cardObserver.observe(cardContainer);
+}else{
+    reveals.forEach((item) => item.classList.add("active"));
+    document.querySelectorAll(".card").forEach((item) => item.classList.add("show"));
+}
+
+if(window.tsParticles){
+    window.tsParticles.load("particles", {
+        particles: {
+            number: { value: 80 },
+            color: { value: "#38bdf8" },
+            links: { enable: true, color: "#38bdf8" },
+            move: { enable: true, speed: 2 }
+        }
+    }).catch((error) => {
+        console.error("Unable to initialize background particles.", error);
+    });
+}
 </script>
 
 </body>
+</html>
